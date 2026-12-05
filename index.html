@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitatyata</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<body>
+    <h1>Kitatyata</h1>
+    <div class="box">
+     <p> Hi, welcome to my world!! </p>
+    <img src="{{ url_for('static', filename='sobaka.jpg') }}" width="200">
+    </div>
+
+    <h2>Create an account</h2>
+
+    <form action="/register" method="POST">
+        <label>Username:</label>
+        <input type="text" name="username" placeholder="Enter username">
+
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" name="password" placeholder="Enter password">
+
+        <br><br>
+
+        <button type="submit">Create account</button>
+    </form>
+    <script>
+ const button = document.querySelector("button");
+
+ button.addEventListener("click", function(event) {
+  const heart = document.createElement("span");
+
+  heart.className = "heart";
+  heart.textContent = "💗";
+
+  heart.style.left = event.clientX + "px";
+  heart.style.top = event.clientY + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(function() {
+    heart.remove();
+  }, 1200);
+});
+ </script>
+</body>
+</html>
