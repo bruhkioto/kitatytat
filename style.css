@@ -1,0 +1,123 @@
+p {
+    color: rgb(219, 211, 203);
+    font-family: 'Comfortaa', sans-serif;
+ }
+ 
+body{
+    background-color: rosybrown;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+h1, h2 {
+      font-family: 'Playfair Display', serif;
+}
+
+
+.box{
+    background-color: rgb(89, 69, 61);
+    width: 200px;
+}
+
+.signup-card {
+  animation: appear 1s ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+input {
+  border: 1px solid #e8b8cb;
+  border-radius: 12px;
+  padding: 12px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #ff69b4;
+  box-shadow: 0 0 12px #ffb6d9;
+}
+
+button {
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.08);
+  background-color: #ff69b4;
+}
+
+.box {
+  animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  animation: heartFly 1.2s ease-out forwards;
+}
+
+@keyframes heartFly {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(0.5);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-120px) scale(1.4);
+  }
+}
+
+body {
+  background: linear-gradient(
+    -45deg,
+    #ffe0ec,
+    #f3e5ff,
+    #fff0f5,
+    #e8dcff
+  );
+
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
