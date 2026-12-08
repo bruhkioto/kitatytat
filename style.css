@@ -40,9 +40,9 @@ article{border:2px solid var(--gold);padding:22px;background:rgba(255,255,255,.0
 #tl button{flex:0 0 auto;scroll-snap-align:center;font:600 .9rem 'Noto Sans';padding:12px 16px;background:none;color:var(--cream);border:2px solid var(--gold);cursor:pointer;min-height:48px}
 #tl button.on{background:var(--gold);color:var(--navy)}.tlx{text-align:center;min-height:3.4em;margin-top:12px;max-width:640px;margin-inline:auto}
 .card{cursor:pointer;text-align:left;padding:0;border:0;background:none;font:inherit;color:inherit}.card .pic{min-height:190px}.card h3{margin:12px 0 4px;color:var(--burg)}.card p{font-size:.92rem}
-#mapbox{position:relative;aspect-ratio:3/2;max-width:900px;margin:auto;background:#0d3550;border:3px solid var(--gold);outline:6px double var(--burg);outline-offset:3px}
+#mapbox{position:relative;height:min(70vh,560px);min-height:360px;max-width:900px;margin:auto;background:#0d3550;z-index:0;border:3px solid var(--gold);outline:6px double var(--burg);outline-offset:3px}
 #mapbox svg{position:absolute;inset:0;width:100%;height:100%}.riv{fill:none;stroke:#3fc1cc;stroke-width:1.6}.mt{fill:#1c4a63}
-.pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:0;background:none;cursor:pointer;color:var(--gold)}
+.pin{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:none;cursor:pointer;color:var(--gold)}
 .pin::before{content:"";position:absolute;inset:12px;background:var(--burg);border:2px solid var(--gold);border-radius:50%;box-shadow:0 0 0 0 var(--gold);animation:pulse 2.4s infinite}.pin span{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:.72rem;white-space:nowrap;color:var(--cream);text-shadow:0 1px 4px #000}
 @keyframes pulse{70%{box-shadow:0 0 0 12px transparent}}
 #gal{columns:3 200px;column-gap:14px}#gal .pic{margin-bottom:14px;break-inside:avoid;cursor:zoom-in}
@@ -58,3 +58,4 @@ footer{background:var(--navy);color:var(--cream);text-align:center;padding-botto
 @media(max-width:900px){#burger{display:block}#menu{position:fixed;top:62px;left:0;right:0;flex-direction:column;background:var(--navy);padding:10px;max-height:0;overflow:hidden;opacity:0;transition:.4s}#menu.open{max-height:calc(100svh - 62px);opacity:1;overflow:auto}#menu a{padding:14px;font-size:1rem}.two,.spot{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 @media(max-width:380px){body{font-size:16px}.logo{font-size:.9rem}.btn{padding:14px 20px}.pin span{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+.leaflet-tile-pane{filter:sepia(.3) saturate(.9)}.leaflet-container{font-family:'Noto Sans',sans-serif}.leaflet-marker-icon .pin span{top:34px}
