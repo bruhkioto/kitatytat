@@ -7,6 +7,7 @@
 <meta name="description" content="Шығыс Қазақстан бойынша интерактивті цифрлық музей: тарих, Алтай табиғаты, Өскемен, мәдениет.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;800&family=Noto+Sans:wght@400;600&display=swap&subset=cyrillic,cyrillic-ext" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -52,13 +53,13 @@
   <article><h3>Андронов мәдениеті</h3><p>Қола дәуірі (б.з.б. II мыңжылдық). Мал шаруашылығы мен металл өңдеу осы кезде дамыды.</p></article>
   <article><h3>Сақтар</h3><p>Б.з.б. VIII–III ғасырлар. «Аң стилі» өнері, алтын әшекейлер мен салтанатты қорғандар.</p></article>
   <article><h3>Пазырық мәдениеті</h3><p>Б.з.б. V–III ғасырлар. Мәңгі тоңда киім, ағаш бұйымдар мен ат әбзелдері сақталған.</p></article>
-  <article><h3>Шілікті алқабы</h3><p>Күршім ауданында орналасқан. Жүздеген сақ қорғандары бар, олардың кейбірінен алтын бұйымдар табылған.</p></article>
-  <article><h3>Берел қорғандары</h3><p>Қатонқарағай ауданы. Ақсүйектер қорғандарынан әшекейленген аттардың қалдықтары табылған.</p></article>
+  <article><h3>Шілікті алқабы</h3><p>Зайсан ауданында, Қытай шекарасына жақ. 200-ден астам қорған бар, олардың шамамен елуі — элиталық. Алтын әшекейлер сақ «аң стилін» көрсетеді.</p></article>
+  <article><h3>Берел қорғандары</h3><p>Қатонқарағай ауданы, Бұқтырма алқабының террасасында шамамен 100 қорған бар. Ақсүйектер қорғандарынан әшекейленген аттар табылған.</p></article>
  </div>
  <div class="spot">
   <div class="pic" data-src="images/altyn-adam.jpg" role="img" aria-label="Екінші Алтын адам"></div>
-  <div><h3>Екінші Алтын адам</h3><p>2003 жылы Берел қорғанында табылған сақ дәуірінің жауынгері. Бірінші Алтын адам Есік қорғанынан (1969) табылған еді. Берел олжасы сақ мәдениеті Қазақстанның шығысына дейін тарағанын көрсетеді.</p>
-  <p class="note">Жас мөлшері мен жәдігер сипаттамасын ғылыми жарияланымдардан тексеріңіз (қараңыз: «Дереккөздер»).</p></div>
+  <div><h3>Екінші Алтын адам</h3><p>2003 жылы Шілікті алқабындағы қорғаннан табылған сақ дәуірінің «алтын адамы». Бірінші Алтын адам Есік қорғанынан (1969) табылған. Шіліктіден табылған жәдігерлер ішінде алтын бұйымдар өте көп (мың­даған, кейбір дерек бойынша 4 000-нан астам).</p><p>Бұл олжа сақ мәдениетінің Алтай мен Тарбағатай аралығында да дамығанын көрсетеді.</p><p class="note">Жас мөлшері мен бұйымдар санын ғылыми жарияланымдардан тексеріңіз (қараңыз: «Дереккөздер»).</p></div>
+</div>
  </div>
  <h3 class="c">Уақыт шкаласы</h3>
  <div id="tl"></div><p id="tlx" class="tlx"></p>
@@ -81,8 +82,8 @@
 
 <section id="map" data-title="Карта" class="navy">
  <div class="wrap"><h2>Интерактивті карта</h2><div class="div"><svg><use href="#km"/></svg></div>
- <p class="c">Нүктені басыңыз. Карта схемалық, орналасуы шамамен берілген.</p>
- <div id="mapbox"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M60 80C50 55 42 42 40 38S32 30 32 30L0 20" class="riv"/><path d="M60 40l6-12 6 12 6-14 6 14 6-10 6 10v40H60z" class="mt"/></svg></div></div>
+ <p class="c">Нүктені басыңыз. Картаны үлкейтіп, жылжытуға болады.</p>
+ <div id="mapbox"></div><p class="note c" style="margin-top:14px">Нақты карта (OpenStreetMap). Облыс шекарасы сызылмаған; Шілікті, Берел және Рахман қайнарының нүктелері шамамен берілген.</p></div>
 </section>
 
 <section id="industry" data-title="Өнеркәсіп" class="cream">
@@ -135,6 +136,7 @@
 </main>
 <footer><div class="frieze"></div><p>Шығыс Қазақстан · оқу-танымдық жоба</p></footer>
 <div id="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><button id="mx" aria-label="Жабу">×</button><div class="pic" id="mp"></div><h3 id="mt"></h3><p id="md"></p></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
