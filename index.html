@@ -1,53 +1,140 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="kk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kitatyata</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Шығыс Қазақстан — тарихы терең, табиғаты көркем өлке</title>
+<meta name="description" content="Шығыс Қазақстан бойынша интерактивті цифрлық музей: тарих, Алтай табиғаты, Өскемен, мәдениет.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;800&family=Noto+Sans:wght@400;600&display=swap&subset=cyrillic,cyrillic-ext" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
-    <h1>Kitatyata</h1>
-    <div class="box">
-     <p> Hi, welcome to my world!! </p>
-    <img src="{{ url_for('static', filename='sobaka.jpg') }}" width="200">
-    </div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="km" viewBox="0 0 80 30"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path id="h" d="M40 15c-5 0-9-3-11-7s-8-5-10 0 3 8 7 6 2-6-1-5"/><use href="#h" transform="matrix(-1 0 0 1 80 0)"/></g></symbol>
+<symbol id="tm" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 23 22H1z M12 8 7 18h10z" fill-rule="evenodd"/></symbol>
+</defs></svg>
 
-    <h2>Create an account</h2>
+<div id="bar"><i></i></div>
+<header id="top">
+ <a class="logo" href="#hero"><svg><use href="#tm"/></svg>Шығыс Қазақстан</a>
+ <button id="burger" aria-label="Мәзір" aria-expanded="false"><span></span><span></span><span></span></button>
+ <nav id="menu"></nav>
+</header>
+<div id="stop" aria-live="polite"></div>
 
-    <form action="/register" method="POST">
-        <label>Username:</label>
-        <input type="text" name="username" placeholder="Enter username">
+<section id="hero" data-title="Басы">
+ <div class="pic full" data-src="images/hero-altai.jpg" role="img" aria-label="Алтай таулары"></div>
+ <div class="hero-in">
+  <svg class="orn"><use href="#km"/></svg>
+  <h1>ҚОШ КЕЛДІҢІЗДЕР!<br>ШЫҒЫС ҚАЗАҚСТАНҒА</h1>
+  <p>Тарихы терең, табиғаты көркем өлке</p>
+  <button class="btn" id="go">САЯХАТТЫ БАСТАУ</button>
+ </div>
+</section>
 
-        <br><br>
+<main>
+<section id="about" data-title="Өлке туралы" class="cream">
+ <div class="wrap"><h2>Шығыс Қазақстан туралы</h2><div class="div"><svg><use href="#km"/></svg></div>
+ <div class="two">
+  <div><p>Өлке Алтай, Сауыр және Тарбағатай тауларының бөктерінде жатыр. Орталығы — Өскемен қаласы. Шығыста Ресей мен Қытайға шектеседі, сондықтан ежелден керуен жолдарының тоғысқан тұсы болған.</p>
+  <p>Климаты — қатты континентті: қысы суық, жазы жылы. Таулы аймақта қар мен мұздықтар сақталады, ал жазық бөлігі құнарлы жайылымға бай.</p>
+  <p class="note">2022 жылғы әкімшілік реформадан кейін Семей және оның төңірегі бөлек <b>Абай облысын</b> құрады. Бұл сайт қазіргі Шығыс Қазақстан облысына арналған; Абай облысына қатысты жайттар сол жерде айтылады.</p></div>
+  <div class="pic" data-src="images/about-landscape.jpg" role="img" aria-label="Шығыс Қазақстан көрінісі"></div>
+ </div>
+ <ul class="stats"><li><b>≈98 мың</b>км² аумақ</li><li><b>≈730 мың</b>халық</li><li><b>4 506 м</b>Мұзтау шыңы</li><li><b>1720</b>Өскемен негізі</li></ul>
+ </div>
+</section>
 
-        <label>Password:</label>
-        <input type="password" name="password" placeholder="Enter password">
+<section id="history" data-title="Тарих" class="navy">
+ <div class="wrap"><h2>Тарих қойнауында</h2><div class="div"><svg><use href="#km"/></svg></div>
+ <div class="cards">
+  <article><h3>Андронов мәдениеті</h3><p>Қола дәуірі (б.з.б. II мыңжылдық). Мал шаруашылығы мен металл өңдеу осы кезде дамыды.</p></article>
+  <article><h3>Сақтар</h3><p>Б.з.б. VIII–III ғасырлар. «Аң стилі» өнері, алтын әшекейлер мен салтанатты қорғандар.</p></article>
+  <article><h3>Пазырық мәдениеті</h3><p>Б.з.б. V–III ғасырлар. Мәңгі тоңда киім, ағаш бұйымдар мен ат әбзелдері сақталған.</p></article>
+  <article><h3>Шілікті алқабы</h3><p>Күршім ауданында орналасқан. Жүздеген сақ қорғандары бар, олардың кейбірінен алтын бұйымдар табылған.</p></article>
+  <article><h3>Берел қорғандары</h3><p>Қатонқарағай ауданы. Ақсүйектер қорғандарынан әшекейленген аттардың қалдықтары табылған.</p></article>
+ </div>
+ <div class="spot">
+  <div class="pic" data-src="images/altyn-adam.jpg" role="img" aria-label="Екінші Алтын адам"></div>
+  <div><h3>Екінші Алтын адам</h3><p>2003 жылы Берел қорғанында табылған сақ дәуірінің жауынгері. Бірінші Алтын адам Есік қорғанынан (1969) табылған еді. Берел олжасы сақ мәдениеті Қазақстанның шығысына дейін тарағанын көрсетеді.</p>
+  <p class="note">Жас мөлшері мен жәдігер сипаттамасын ғылыми жарияланымдардан тексеріңіз (қараңыз: «Дереккөздер»).</p></div>
+ </div>
+ <h3 class="c">Уақыт шкаласы</h3>
+ <div id="tl"></div><p id="tlx" class="tlx"></p>
+ </div>
+</section>
 
-        <br><br>
+<section id="city" data-title="Өскемен" class="teal">
+ <div class="wrap"><h2>Өскемен — Шығыстың жүрегі</h2><div class="div"><svg><use href="#km"/></svg></div>
+ <div class="two">
+  <div class="pic" data-src="images/oskemen-city.jpg" role="img" aria-label="Өскемен қаласы"></div>
+  <div><p>Қала 1720 жылы Ертіс пен Үлбі өзендерінің құйылысында Өскемен бекінісі ретінде негізі қаланды. Кейін Алтайдың кен байлығына байланысты өнеркәсіптік орталыққа айналды.</p>
+  <p>Бүгін Өскемен — облыс орталығы, ірі металлургия, білім және спорт қаласы. Ертіс жағалауы, облыстық тарихи-өлкетану музейі және Б. Александров атындағы мұз сарайы — қонаққа міндетті аялдамалар.</p></div>
+ </div></div>
+</section>
 
-        <button type="submit">Create account</button>
-    </form>
-    <script>
- const button = document.querySelector("button");
+<section id="nature" data-title="Табиғат" class="cream">
+ <div class="wrap"><h2>Алтайдың табиғаты</h2><div class="div"><svg><use href="#km"/></svg></div>
+ <div id="nat" class="grid"></div></div>
+</section>
 
- button.addEventListener("click", function(event) {
-  const heart = document.createElement("span");
+<section id="map" data-title="Карта" class="navy">
+ <div class="wrap"><h2>Интерактивті карта</h2><div class="div"><svg><use href="#km"/></svg></div>
+ <p class="c">Нүктені басыңыз. Карта схемалық, орналасуы шамамен берілген.</p>
+ <div id="mapbox"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M60 80C50 55 42 42 40 38S32 30 32 30L0 20" class="riv"/><path d="M60 40l6-12 6 12 6-14 6 14 6-10 6 10v40H60z" class="mt"/></svg></div></div>
+</section>
 
-  heart.className = "heart";
-  heart.textContent = "💗";
+<section id="industry" data-title="Өнеркәсіп" class="cream">
+ <div class="wrap"><h2>Өнеркәсіп және табиғи байлықтар</h2><div class="div"><svg><use href="#km"/></svg></div>
+ <p class="c">Рудный Алтай — мырыш, қорғасын, мыс, алтын, күміс және сирек металдар өңірі.</p>
+ <div class="cards">
+  <article><h3>Kazzinc</h3><p>Мырыш, қорғасын, мыс және алтын өндіретін ірі металлургия компаниясы. Өндірісі Өскемен мен Алтай кен орындарын біріктіреді.</p></article>
+  <article><h3>Өскемен титан-магний комбинаты</h3><p>1965 жылы іске қосылған. Титан мен магний өндіретін ел үшін стратегиялық зауыт.</p></article>
+  <article><h3>Үлбі металлургиялық зауыты</h3><p>1949 жылы құрылған. Бериллий, тантал, ниобий және ядролық отын өнімдерін шығарады.</p></article>
+ </div></div>
+</section>
 
-  heart.style.left = event.clientX + "px";
-  heart.style.top = event.clientY + "px";
+<section id="nevada" data-title="Ауыр беттер" class="dark">
+ <div class="wrap narrow"><h2>Тарихтың ауыр беттері</h2><div class="div"><svg><use href="#tm"/></svg></div>
+ <p>1949 жылы 29 тамызда Семей полигонында тұңғыш ядролық сынақ жасалды. 1989 жылға дейін мұнда 450-ден астам сынақ өтті. Жергілікті халық пен табиғатқа ұзақ мерзімді зардап келді.</p>
+ <p>1989 жылы Олжас Сүлейменов бастаған «Невада — Семей» қозғалысы құрылып, миллиондаған адам сынаққа қарсы дауыс көтерді. 1991 жылы 29 тамызда полигон жабылды. Полигон аумағы қазір негізінен Абай облысында орналасқан.</p>
+ <p class="note">Бұл — құрмет пен естелік беті. Зардап шеккендердің жады біздің міндетіміз.</p></div>
+</section>
 
-  document.body.appendChild(heart);
+<section id="culture" data-title="Мәдениет" class="cream">
+ <div class="wrap"><h2>Мәдениет және бүгінгі Шығыс</h2><div class="div"><svg><use href="#km"/></svg></div>
+ <div class="cards">
+  <article><h3>Дәстүр</h3><p>Домбыра, күй, жыр және қонақжайлылық. Алтай қазақтарының тұрмысы мен салты өлке мәдениетінің өзегі.</p></article>
+  <article><h3>Белгілі есімдер</h3><p>Хоккей аңызы Борис Александров және Олимпиада чемпионы шаңғышы Владимир Смирнов — Өскеменнің түлектері.</p></article>
+  <article><h3>«Торпедо»</h3><p>Өскеменнің хоккей клубы. Қазақстан хоккейінің жетекші командаларының бірі, жанкүйерлері өте көп.</p></article>
+ </div>
+ <p class="note c">Абай мен Мұхтар Әуезов өмірі Семей өңірімен байланысты; бұл өңір қазір Абай облысына жатады.</p></div>
+</section>
 
-  setTimeout(function() {
-    heart.remove();
-  }, 1200);
-});
- </script>
+<section id="gallery" data-title="Галерея" class="teal">
+ <div class="wrap"><h2>Галерея</h2><div class="div"><svg><use href="#km"/></svg></div><div id="gal"></div></div>
+</section>
+
+<section id="quiz" data-title="Викторина" class="navy">
+ <div class="wrap narrow"><h2>Викторина</h2><div class="div"><svg><use href="#km"/></svg></div><div id="q"></div></div>
+</section>
+
+<section id="src" data-title="Дереккөздер" class="cream">
+ <div class="wrap narrow"><h2>Дереккөздер</h2><div class="div"><svg><use href="#km"/></svg></div>
+ <ul class="srcs">
+  <li>ҚР Ұлттық статистика бюросы — stat.gov.kz (аумақ, халық саны)</li>
+  <li>Шығыс Қазақстан облысы әкімдігі — gov.kz</li>
+  <li>З. Самашев және әріптестерінің Берел қорғандары бойынша жарияланымдары</li>
+  <li>«Қазақстан» ұлттық энциклопедиясы</li>
+  <li>Kazzinc — kazzinc.com; Үлбі металлургиялық зауыты — ulba.kz</li>
+  <li>Қатонқарағай ұлттық паркі, Марқакөл қорығы — ресми сайттар</li>
+  <li>Семей ядролық полигоны, «Невада — Семей» қозғалысы — ҚР Ұлттық архиві мен ресми тарихи материалдар</li>
+ </ul><p class="note">Жариялар алдында сандар мен даталарды ресми дереккөздерден қайта тексеріңіз.</p></div>
+</section>
+</main>
+<footer><div class="frieze"></div><p>Шығыс Қазақстан · оқу-танымдық жоба</p></footer>
+<div id="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><button id="mx" aria-label="Жабу">×</button><div class="pic" id="mp"></div><h3 id="mt"></h3><p id="md"></p></div></div>
+<script src="script.js"></script>
 </body>
 </html>
